@@ -87,15 +87,15 @@ export function InteractiveShowcaseSection() {
             </div>
             <div className="rounded-2xl bg-[#B8C5C0] text-[#111111] border-2 border-[#111111] shadow-[4px_4px_0px_#111111] px-4 py-3">
               <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                <CountUpNumber target={1696} />
+                <CountUpNumber target={1532} />
               </div>
-              <p className="text-xs font-bold text-[#111111]/85 mt-0.5">likes, komen &amp; share</p>
+              <p className="text-xs font-bold text-[#111111]/85 mt-0.5">total likes</p>
             </div>
             <div className="col-span-2 sm:col-span-1 rounded-2xl bg-white text-[#111111] border-2 border-[#111111] shadow-[4px_4px_0px_#111111] px-4 py-3">
               <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                <CountUpNumber target={24} />
+                <CountUpNumber target={12} />
               </div>
-              <p className="text-xs font-bold text-[#111111]/85 mt-0.5">konten terkelola</p>
+              <p className="text-xs font-bold text-[#111111]/85 mt-0.5">total konten</p>
             </div>
           </div>
         </div>

@@ -1,8 +1,8 @@
 import dashboardScreen from '../assets/screens/dashboard-real.jpeg';
-import kalenderScreen from '../assets/screens/kalender.svg';
+import kalenderScreen from '../assets/screens/kalender-real.jpeg';
 import kontenScreen from '../assets/screens/konten-real.jpeg';
-import monitorScreen from '../assets/screens/monitor.svg';
-import laporanScreen from '../assets/screens/laporan.svg';
+import monitorScreen from '../assets/screens/monitor-real.jpeg';
+import laporanScreen from '../assets/screens/laporan-real.jpeg';
 
 export const CTA_URL = 'https://kontenly-2.vercel.app/';
 
@@ -68,7 +68,7 @@ export const FEATURES: FeatureItem[] = [
       'Lihat dan atur jadwal posting mingguan dalam satu tampilan. Kamu dan tim langsung tahu konten apa yang tayang hari ini sampai akhir pekan.',
     points: [
       'Tampilan jadwal mingguan yang jelas per tanggal',
-      'Beda warna untuk konten Instagram & TikTok',
+      'Penanda tanggal aktif & agenda harian tiap platform',
       'Cegah jadwal bentrok atau hari kosong tanpa postingan',
     ],
     iconName: 'calendar',
@@ -82,7 +82,7 @@ export const FEATURES: FeatureItem[] = [
       'Kelola ide konten dengan status To Do, In Progress, dan Published. Bisa tambah ide baru, edit detail, hingga hapus kapan saja.',
     points: [
       'Alur status jelas: To Do, In Progress, Published',
-      'Catat PIC, platform tujuan, dan catatan produksi',
+      'Catat judul, catatan produksi, dan platform tujuan',
       'Tambah, ubah, dan rapikan bank ide dalam hitungan detik',
     ],
     iconName: 'layers',
@@ -96,8 +96,8 @@ export const FEATURES: FeatureItem[] = [
       'Catat views, likes, komentar, dan share per platform, lalu lihat grafik performa mingguan yang siap dipakai untuk evaluasi.',
     points: [
       'Rekap views, likes, komentar, dan share IG & TikTok',
-      'Grafik perbandingan performa mingguan otomatis',
-      'Data rapi siap dipakai untuk evaluasi rutin maupun laporan',
+      'Grafik batang perbandingan views per minggu otomatis',
+      'Sorotan konten paling banyak dilihat siap untuk evaluasi',
     ],
     iconName: 'barChart',
     bgColor: '#B8C5C0',
@@ -158,10 +158,10 @@ export const APP_SCREENS: AppScreenItem[] = [
     label: 'Kalender',
     title: 'Jadwal mingguan tertata per hari',
     description:
-      'Susun ritme posting Instagram dan TikTok dengan kode warna yang kontras. Semua orang tahu kapan konten harus siap tayang.',
+      'Susun ritme posting mingguan dengan penanda tanggal yang kontras. Tinggal pilih tanggal untuk melihat agenda konten, jam tayang, dan platformnya.',
     highlights: [
-      'Filter tampilan mingguan untuk fokus jangka pendek',
-      'Detail jam tayang dan penanggung jawab tiap slot',
+      'Tampilan kalender mingguan dengan tanggal aktif yang langsung mencolok',
+      'Kartu agenda harian berisi judul konten, jam tayang WIB, dan platform',
     ],
     image: kalenderScreen,
   },
@@ -182,10 +182,10 @@ export const APP_SCREENS: AppScreenItem[] = [
     label: 'Monitor',
     title: 'Catat angka performa per platform',
     description:
-      'Tidak perlu rumus spreadsheet yang bikin pusing. Cukup input views, likes, komentar, dan share untuk tiap postingan Instagram maupun TikTok.',
+      'Pantau total views, likes, komentar, dan share untuk Instagram maupun TikTok secara terpisah, lengkap dengan sorotan konten paling banyak dilihat.',
     highlights: [
-      'Pisahkan catatan performa Instagram dan TikTok',
-      'Riwayat angka tersimpan rapi per judul konten',
+      'Rekap views, likes, komentar, dan share terpisah untuk Instagram & TikTok',
+      'Sorotan konten paling banyak dilihat & tombol + Input data performa',
     ],
     image: monitorScreen,
   },
@@ -194,10 +194,10 @@ export const APP_SCREENS: AppScreenItem[] = [
     label: 'Laporan',
     title: 'Grafik mingguan siap buat evaluasi',
     description:
-      'Data yang sudah dicatat langsung dirangkum jadi grafik batang mingguan dan daftar konten paling ramai. Praktis untuk evaluasi rutin.',
+      'Data yang sudah dicatat langsung dirangkum jadi ringkasan Total Views, Total Likes, dan grafik batang Views per Minggu (M1–M4) yang mudah dibaca.',
     highlights: [
-      'Bandingkan performa Instagram vs TikTok tiap hari',
-      'Langsung ketahuan konten mana yang paling banyak ditonton',
+      'Ringkasan Total Views dan Total Likes di bagian atas laporan',
+      'Grafik batang Views per Minggu (M1–M4) untuk pantau kenaikan performa',
     ],
     image: laporanScreen,
   },

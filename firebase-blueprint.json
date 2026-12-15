@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "ContentItem": {
+      "title": "ContentItem",
+      "description": "A social media content plan, schedule, and performance monitoring entry created by a Kontenly user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the authenticated user who created this content item.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the creator or team member.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "description": "Content title or campaign topic.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "platform": {
+          "type": "string",
+          "description": "Target social media platform.",
+          "enum": ["Instagram", "TikTok"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Production workflow status.",
+          "enum": ["To Do", "In Progress", "Published"]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Scheduled publish date in YYYY-MM-DD format.",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "views": {
+          "type": "integer",
+          "description": "Total views recorded for this content."
+        },
+        "likes": {
+          "type": "integer",
+          "description": "Total likes recorded for this content."
+        },
+        "comments": {
+          "type": "integer",
+          "description": "Total comments recorded for this content."
+        },
+        "shares": {
+          "type": "integer",
+          "description": "Total shares recorded for this content."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional brief caption or production notes.",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "authorName",
+        "title",
+        "platform",
+        "status",
+        "scheduledDate",
+        "views",
+        "likes",
+        "comments",
+        "shares",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized team monitor record granting cross-user content monitoring access.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/contentItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ContentItem" },
+      "description": "Stores persistent content planning and performance metrics per user, monitorable by team admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Stores team administrator UIDs authorized to monitor all incoming content items."
+    }
+  }
+}
