@@ -209,7 +209,7 @@ export interface TeamMember {
 }
 
 export const TEAM_INFO = {
-  groupName: '[NAMA KELOMPOK]',
+  groupName: 'hihu',
   members: [
     { name: 'Pricilla Andita Nesya', role: 'UI/UX Designer' },
     { name: 'Sahla Aulia', role: 'Project Manager' },
@@ -218,7 +218,9 @@ export const TEAM_INFO = {
     { name: 'Aisya Aulia Hermawan', role: 'Content Writer' },
     { name: 'Moza Qorisu', role: 'QA & Documentation' },
   ] as TeamMember[],
-  contact: '[email / Instagram kelompok]',
+  email: 'kontenly.team@gmail.com',
+  instagram: '@kontenly.app',
+  instagramUrl: 'https://instagram.com/kontenly.app',
   footerNote:
     'Dibuat untuk mata kuliah Aplikasi Komputer - Humas dan Komunikasi Digital, FISH UNJ',
 };
