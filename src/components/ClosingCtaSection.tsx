@@ -1,14 +1,14 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CTA_URL } from '../data/kontenlyData';
-import { FlappingBird, NeoCloud } from './SkyDecorations';
+import { FlappingBird, FloatingSpark, NeoCloud } from './SkyDecorations';
 
 export function ClosingCtaSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden py-16 sm:py-24 bg-white">
-      {/* Ambient Drifting Clouds & Birds Framing the CTA */}
+      {/* Ambient Drifting Clouds, Birds & Sparks Framing the CTA */}
       <motion.div
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { x: [-12, 16, -12], y: [0, -6, 0] }}
@@ -32,14 +32,25 @@ export function ClosingCtaSection() {
         animate={
           prefersReducedMotion
             ? undefined
-            : { x: ['0%', '18%', '0%'], y: [0, -8, 0] }
+            : { x: ['-10%', '108%'], y: [0, -10, 6, 0] }
         }
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="hidden md:flex items-center gap-3 pointer-events-none absolute top-10 right-[12%] z-10"
+        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+        className="hidden sm:flex items-center gap-3 pointer-events-none absolute top-9 left-0 w-full z-10"
       >
-        <FlappingBird className="w-9 h-auto" flapDuration={0.8} />
-        <FlappingBird className="w-6 h-auto -mt-3" flapDuration={0.92} delay={0.3} />
+        <FlappingBird className="w-9 h-auto" flapDuration={0.76} />
+        <FlappingBird className="w-6 h-auto -mt-3" flapDuration={0.9} delay={0.3} />
       </motion.div>
+
+      <FloatingSpark
+        className="hidden md:block pointer-events-none absolute bottom-14 left-16 z-10 w-6 h-6"
+        duration={4.3}
+      />
+      <FloatingSpark
+        className="hidden md:block pointer-events-none absolute top-14 right-16 z-10 w-6 h-6"
+        fill="#B8C5C0"
+        duration={5}
+        delay={0.7}
+      />
 
       <div className="relative z-0 max-w-5xl mx-auto px-4 sm:px-6">
         <motion.div

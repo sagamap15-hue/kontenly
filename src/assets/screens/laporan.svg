@@ -1,104 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" fill="none" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif">
-  <rect width="360" height="760" fill="#FFFFFF"/>
-  <!-- Status bar -->
-  <text x="24" y="28" fill="#111111" font-size="12" font-weight="700">09:41</text>
-  <rect x="296" y="18" width="22" height="11" rx="3" stroke="#111111" stroke-width="1.8"/>
-  <rect x="299" y="21" width="14" height="5" rx="1" fill="#111111"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 780" fill="none" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif">
+  <rect width="360" height="780" fill="#FFFFFF"/>
 
-  <!-- Header -->
-  <text x="22" y="64" fill="#111111" font-size="22" font-weight="800" letter-spacing="-0.5">Laporan</text>
-  <text x="22" y="84" fill="#4B5563" font-size="12" font-weight="500">Rekap performa siap dibawa rapat</text>
-  <rect x="242" y="50" width="96" height="34" rx="10" fill="#111111" transform="translate(2 2)"/>
-  <rect x="242" y="50" width="96" height="34" rx="10" fill="#1A1F1C" stroke="#111111" stroke-width="2.2"/>
-  <text x="290" y="72" text-anchor="middle" fill="#FFE17B" font-size="11.5" font-weight="800">Minggu ke-2</text>
+  <!-- Top App Bar matching real Kontenly APK -->
+  <rect width="360" height="44" fill="#111111"/>
+  <circle cx="24" cy="22" r="5" fill="#EF4444"/>
+  <circle cx="42" cy="22" r="5" fill="#F59E0B"/>
+  <circle cx="60" cy="22" r="5" fill="#22C55E"/>
+  <text x="342" y="27" text-anchor="end" fill="#FFE17B" font-size="14" font-weight="800">Kontenly</text>
 
-  <!-- Summary Stat Row -->
-  <rect x="22" y="106" width="150" height="92" rx="16" fill="#111111" transform="translate(3 3)"/>
-  <rect x="22" y="106" width="150" height="92" rx="16" fill="#FFE17B" stroke="#111111" stroke-width="2.2"/>
-  <text x="36" y="132" fill="#111111" font-size="11" font-weight="700">Total Views</text>
-  <text x="36" y="168" fill="#111111" font-size="26" font-weight="800" letter-spacing="-0.6">17.310</text>
-  <text x="36" y="186" fill="#111111" font-size="11" font-weight="700">+28% vs pekan lalu</text>
+  <!-- Page Header -->
+  <text x="20" y="76" fill="#4B5563" font-size="12" font-weight="600">Analitik</text>
+  <text x="20" y="102" fill="#111111" font-size="22" font-weight="800" letter-spacing="-0.4">Weekly Report</text>
+  <rect x="300" y="64" width="40" height="40" rx="11" fill="#FFE17B" stroke="#111111" stroke-width="2.2"/>
+  <rect x="311" y="84" width="4" height="10" fill="#111111"/>
+  <rect x="318" y="78" width="4" height="16" fill="#111111"/>
+  <rect x="325" y="74" width="4" height="20" fill="#111111"/>
 
-  <rect x="188" y="106" width="150" height="92" rx="16" fill="#111111" transform="translate(3 3)"/>
-  <rect x="188" y="106" width="150" height="92" rx="16" fill="#B8C5C0" stroke="#111111" stroke-width="2.2"/>
-  <text x="202" y="132" fill="#111111" font-size="11" font-weight="700">Total Interaksi</text>
-  <text x="202" y="168" fill="#111111" font-size="26" font-weight="800" letter-spacing="-0.6">1.696</text>
-  <text x="202" y="186" fill="#111111" font-size="11" font-weight="700">Likes, komen, share</text>
+  <!-- 2 Metric Cards matching Dashboard Overview grid -->
+  <rect x="20" y="122" width="154" height="90" rx="16" fill="#FFE17B" stroke="#111111" stroke-width="2.2"/>
+  <text x="34" y="148" fill="#111111" font-size="11.5" font-weight="700">Total Views</text>
+  <text x="34" y="182" fill="#111111" font-size="25" font-weight="800" letter-spacing="-0.5">17.310</text>
+  <text x="34" y="201" fill="#111111" font-size="11" font-weight="700">+28% minggu ini</text>
 
-  <!-- Weekly Bar Chart Card -->
-  <rect x="22" y="218" width="316" height="252" rx="18" fill="#111111" transform="translate(4 4)"/>
-  <rect x="22" y="218" width="316" height="252" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
-  <text x="38" y="248" fill="#111111" font-size="15" font-weight="800">Grafik Views Mingguan</text>
-  <text x="38" y="266" fill="#4B5563" font-size="11.5" font-weight="600">Perbandingan Instagram &amp; TikTok</text>
+  <rect x="186" y="122" width="154" height="90" rx="16" fill="#1A1F1C" stroke="#111111" stroke-width="2.2"/>
+  <text x="200" y="148" fill="#FFFFFF" font-size="11.5" font-weight="700">Total Interaksi</text>
+  <text x="200" y="182" fill="#FFE17B" font-size="25" font-weight="800" letter-spacing="-0.5">1.696</text>
+  <text x="200" y="201" fill="#B8C5C0" font-size="11" font-weight="700">Likes, komen, share</text>
 
-  <!-- Gridlines -->
-  <line x1="38" y1="300" x2="322" y2="300" stroke="#E5E7EB" stroke-width="1"/>
-  <line x1="38" y1="340" x2="322" y2="340" stroke="#E5E7EB" stroke-width="1"/>
-  <line x1="38" y1="380" x2="322" y2="380" stroke="#E5E7EB" stroke-width="1"/>
-  <line x1="38" y1="420" x2="322" y2="420" stroke="#111111" stroke-width="1.8"/>
+  <!-- Chart Card -->
+  <rect x="20" y="230" width="320" height="260" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+  <text x="36" y="260" fill="#111111" font-size="15" font-weight="800">Grafik Performa Mingguan</text>
+  <text x="36" y="278" fill="#4B5563" font-size="11.5" font-weight="600">Instagram &amp; TikTok</text>
 
-  <!-- Bars (Sen - Min) -->
-  <!-- Sen -->
-  <rect x="44" y="366" width="12" height="54" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
-  <rect x="58" y="378" width="12" height="42" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
-  <text x="57" y="436" text-anchor="middle" fill="#4B5563" font-size="10" font-weight="700">Sen</text>
-  <!-- Sel -->
-  <rect x="84" y="346" width="12" height="74" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
-  <rect x="98" y="360" width="12" height="60" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
-  <text x="97" y="436" text-anchor="middle" fill="#4B5563" font-size="10" font-weight="700">Sel</text>
-  <!-- Rab -->
-  <rect x="124" y="316" width="12" height="104" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
-  <rect x="138" y="344" width="12" height="76" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
-  <text x="137" y="436" text-anchor="middle" fill="#4B5563" font-size="10" font-weight="700">Rab</text>
-  <!-- Kam -->
-  <rect x="164" y="336" width="12" height="84" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
-  <rect x="178" y="312" width="12" height="108" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
-  <text x="177" y="436" text-anchor="middle" fill="#4B5563" font-size="10" font-weight="700">Kam</text>
-  <!-- Jum -->
-  <rect x="204" y="294" width="12" height="126" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
-  <rect x="218" y="328" width="12" height="92" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
-  <text x="217" y="436" text-anchor="middle" fill="#111111" font-size="10" font-weight="800">Jum</text>
-  <!-- Sab -->
-  <rect x="244" y="326" width="12" height="94" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
-  <rect x="258" y="352" width="12" height="68" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
-  <text x="257" y="436" text-anchor="middle" fill="#4B5563" font-size="10" font-weight="700">Sab</text>
-  <!-- Min -->
-  <rect x="284" y="354" width="12" height="66" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
-  <rect x="298" y="370" width="12" height="50" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
-  <text x="297" y="436" text-anchor="middle" fill="#4B5563" font-size="10" font-weight="700">Min</text>
+  <line x1="36" y1="312" x2="324" y2="312" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="36" y1="352" x2="324" y2="352" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="36" y1="392" x2="324" y2="392" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="36" y1="432" x2="324" y2="432" stroke="#111111" stroke-width="1.8"/>
 
-  <!-- Chart Legend -->
-  <rect x="38" y="448" width="10" height="10" rx="2" fill="#FFE17B" stroke="#111111" stroke-width="1.4"/>
-  <text x="54" y="457" fill="#111111" font-size="10.5" font-weight="700">Instagram (11.420)</text>
-  <rect x="176" y="448" width="10" height="10" rx="2" fill="#B8C5C0" stroke="#111111" stroke-width="1.4"/>
-  <text x="192" y="457" fill="#111111" font-size="10.5" font-weight="700">TikTok (5.890)</text>
+  <!-- Bars Sen-Min -->
+  <rect x="44" y="380" width="12" height="52" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
+  <rect x="58" y="392" width="12" height="40" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
+  <text x="57" y="450" text-anchor="middle" fill="#4B5563" font-size="10.5" font-weight="700">Sen</text>
 
-  <!-- Top Content Card -->
-  <rect x="22" y="492" width="316" height="168" rx="18" fill="#111111" transform="translate(4 4)"/>
-  <rect x="22" y="492" width="316" height="168" rx="18" fill="#1A1F1C" stroke="#111111" stroke-width="2.5"/>
-  <text x="38" y="520" fill="#B8C5C0" font-size="11" font-weight="700">KONTEN PALING RAMAI</text>
-  <text x="38" y="546" fill="#FFFFFF" font-size="16" font-weight="800">Reels Dies Natalis Kampus</text>
-  <text x="38" y="568" fill="#FFE17B" font-size="13" font-weight="700">8.420 views · 640 likes · 94 share</text>
-  <rect x="38" y="592" width="284" height="44" rx="12" fill="#FFE17B" stroke="#111111" stroke-width="2"/>
-  <text x="180" y="619" text-anchor="middle" fill="#111111" font-size="13" font-weight="800">Siap Presentasi ke Pembina</text>
+  <rect x="84" y="360" width="12" height="72" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
+  <rect x="98" y="374" width="12" height="58" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
+  <text x="97" y="450" text-anchor="middle" fill="#4B5563" font-size="10.5" font-weight="700">Sel</text>
 
-  <!-- Bottom Navigation -->
-  <rect x="0" y="684" width="360" height="76" fill="#FFFFFF"/>
-  <line x1="0" y1="684" x2="360" y2="684" stroke="#111111" stroke-width="2.5"/>
-  <path d="M44 707L33 716V729H40V721H48V729H55V716L44 707Z" stroke="#111111" stroke-width="1.8" fill="none"/>
-  <text x="44" y="739" text-anchor="middle" fill="#4B5563" font-size="9.5" font-weight="700">Home</text>
-  <rect x="103" y="707" width="18" height="16" rx="3" stroke="#111111" stroke-width="2"/>
-  <line x1="103" y1="712" x2="121" y2="712" stroke="#111111" stroke-width="2"/>
-  <text x="112" y="739" text-anchor="middle" fill="#4B5563" font-size="9.5" font-weight="700">Kalender</text>
-  <rect x="171" y="707" width="18" height="16" rx="3" stroke="#111111" stroke-width="2"/>
-  <line x1="175" y1="713" x2="185" y2="713" stroke="#111111" stroke-width="2"/>
-  <text x="180" y="739" text-anchor="middle" fill="#4B5563" font-size="9.5" font-weight="700">Konten</text>
-  <polyline points="239,721 245,713 250,717 257,708" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="248" y="739" text-anchor="middle" fill="#4B5563" font-size="9.5" font-weight="700">Monitor</text>
-  <!-- Active Tab: Laporan -->
-  <rect x="286" y="696" width="60" height="48" rx="12" fill="#FFE17B" stroke="#111111" stroke-width="2"/>
-  <rect x="307" y="716" width="4" height="8" fill="#111111"/>
-  <rect x="314" y="711" width="4" height="13" fill="#111111"/>
-  <rect x="321" y="707" width="4" height="17" fill="#111111"/>
-  <text x="316" y="739" text-anchor="middle" fill="#111111" font-size="9.5" font-weight="800">Laporan</text>
+  <rect x="124" y="328" width="12" height="104" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
+  <rect x="138" y="356" width="12" height="76" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
+  <text x="137" y="450" text-anchor="middle" fill="#4B5563" font-size="10.5" font-weight="700">Rab</text>
+
+  <rect x="164" y="346" width="12" height="86" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
+  <rect x="178" y="324" width="12" height="108" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
+  <text x="177" y="450" text-anchor="middle" fill="#4B5563" font-size="10.5" font-weight="700">Kam</text>
+
+  <rect x="204" y="306" width="12" height="126" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
+  <rect x="218" y="340" width="12" height="92" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
+  <text x="217" y="450" text-anchor="middle" fill="#111111" font-size="10.5" font-weight="800">Jum</text>
+
+  <rect x="244" y="338" width="12" height="94" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
+  <rect x="258" y="364" width="12" height="68" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
+  <text x="257" y="450" text-anchor="middle" fill="#4B5563" font-size="10.5" font-weight="700">Sab</text>
+
+  <rect x="284" y="368" width="12" height="64" rx="3" fill="#FFE17B" stroke="#111111" stroke-width="1.5"/>
+  <rect x="298" y="382" width="12" height="50" rx="3" fill="#B8C5C0" stroke="#111111" stroke-width="1.5"/>
+  <text x="297" y="450" text-anchor="middle" fill="#4B5563" font-size="10.5" font-weight="700">Min</text>
+
+  <rect x="36" y="466" width="10" height="10" rx="2" fill="#FFE17B" stroke="#111111" stroke-width="1.4"/>
+  <text x="52" y="475" fill="#111111" font-size="11" font-weight="700">Instagram (11.420)</text>
+  <rect x="176" y="466" width="10" height="10" rx="2" fill="#B8C5C0" stroke="#111111" stroke-width="1.4"/>
+  <text x="192" y="475" fill="#111111" font-size="11" font-weight="700">TikTok (5.890)</text>
+
+  <!-- Top Content Summary Card -->
+  <rect x="20" y="510" width="320" height="162" rx="18" fill="#B8C5C0" stroke="#111111" stroke-width="2.2"/>
+  <text x="36" y="538" fill="#111111" font-size="12" font-weight="800">KONTEN TERBAIK MINGGU INI</text>
+  <rect x="36" y="554" width="288" height="98" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="52" y="584" fill="#111111" font-size="15.5" font-weight="800">Carousel Tips Produktivitas</text>
+  <text x="52" y="608" fill="#4B5563" font-size="12.5" font-weight="600">Instagram · 8.420 views · 640 likes</text>
+  <text x="52" y="632" fill="#111111" font-size="12" font-weight="800">Engagement tertinggi pekan ini</text>
+
+  <!-- Bottom Navigation matching real APK -->
+  <line x1="20" y1="696" x2="340" y2="696" stroke="#111111" stroke-width="2"/>
+  <text x="46" y="738" text-anchor="middle" fill="#111111" font-size="12" font-weight="700">Home</text>
+  <text x="116" y="738" text-anchor="middle" fill="#111111" font-size="12" font-weight="700">Kalender</text>
+  <text x="184" y="738" text-anchor="middle" fill="#111111" font-size="12" font-weight="700">Konten</text>
+  <text x="248" y="738" text-anchor="middle" fill="#111111" font-size="12" font-weight="700">Monitor</text>
+  <rect x="280" y="712" width="66" height="44" rx="12" fill="#FFE17B" stroke="#111111" stroke-width="2"/>
+  <text x="313" y="738" text-anchor="middle" fill="#111111" font-size="12" font-weight="800">Laporan</text>
 </svg>

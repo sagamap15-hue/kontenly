@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { STEPS } from '../data/kontenlyData';
+import { FlappingBird, FloatingSpark, NeoCloud } from './SkyDecorations';
 
 export function HowItWorksSection() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -18,8 +19,32 @@ export function HowItWorksSection() {
   });
 
   return (
-    <section id="cara-kerja" className="py-16 sm:py-24 bg-white">
-      <div ref={containerRef} className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="cara-kerja" className="relative overflow-hidden py-16 sm:py-24 bg-white">
+      {/* Ambient Clouds & Sparks */}
+      <motion.div
+        aria-hidden="true"
+        animate={prefersReducedMotion ? undefined : { x: [-10, 14, -10], y: [0, -5, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden md:block pointer-events-none absolute top-10 left-6 opacity-85"
+      >
+        <NeoCloud className="w-24 h-auto" fill="#E8EFEC" />
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        animate={prefersReducedMotion ? undefined : { x: ['-10%', '108%'], y: [0, -8, 6, 0] }}
+        transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+        className="hidden sm:flex items-center gap-3 pointer-events-none absolute bottom-10 left-0 w-full opacity-75"
+      >
+        <FlappingBird className="w-7 h-auto" flapDuration={0.8} />
+      </motion.div>
+
+      <FloatingSpark
+        className="hidden lg:block pointer-events-none absolute top-14 right-12 w-6 h-6"
+        duration={4.2}
+      />
+
+      <div ref={containerRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -66,30 +91,50 @@ export function HowItWorksSection() {
             {STEPS.map((step, idx) => (
               <motion.div
                 key={step.number}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.4,
-                  delay: prefersReducedMotion ? 0 : idx * 0.1,
+                  duration: 0.42,
+                  delay: prefersReducedMotion ? 0 : idx * 0.12,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="relative flex lg:flex-col items-start lg:items-center gap-5 lg:gap-6 lg:text-center"
               >
-                {/* Step Number Badge */}
-                <div className="relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#FFE17B] border-[2.5px] border-[#111111] shadow-[4px_4px_0px_#111111] flex items-center justify-center font-extrabold text-2xl text-[#111111] shrink-0 tabular-nums">
+                {/* Step Number Badge with bounce */}
+                <motion.div
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: [0, -4, 0] }
+                  }
+                  transition={{
+                    duration: 2.8,
+                    delay: idx * 0.4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#FFE17B] border-[2.5px] border-[#111111] shadow-[4px_4px_0px_#111111] flex items-center justify-center font-extrabold text-2xl text-[#111111] shrink-0 tabular-nums"
+                >
                   {step.number}
-                </div>
+                </motion.div>
 
                 {/* Step Card */}
-                <div className="nb-card flex-1 rounded-2xl bg-white p-6 w-full">
+                <motion.div
+                  whileHover={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: -4, transition: { duration: 0.16, ease: [0.16, 1, 0.3, 1] } }
+                  }
+                  className="nb-card flex-1 rounded-2xl bg-white p-6 w-full transition-shadow hover:shadow-[7px_7px_0px_#111111]"
+                >
                   <h3 className="text-xl font-extrabold tracking-tight text-[#111111]">
                     {step.title}
                   </h3>
                   <p className="mt-2.5 text-sm sm:text-base font-medium text-[#1A1F1C]/80 leading-relaxed">
                     {step.description}
                   </p>
-                </div>
+                </motion.div>
               </motion.div>
             ))}
           </div>

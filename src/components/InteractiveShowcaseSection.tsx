@@ -4,7 +4,7 @@ import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { APP_SCREENS } from '../data/kontenlyData';
 import { CountUpNumber } from './CountUpNumber';
 import { PhoneMockup } from './PhoneMockup';
-import { FlappingBird } from './SkyDecorations';
+import { FlappingBird, FloatingSpark, NeoCloud } from './SkyDecorations';
 
 export function InteractiveShowcaseSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,11 +46,25 @@ export function InteractiveShowcaseSection() {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { x: ['-5%', '105%'], y: [0, -10, 4, 0] }}
         transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}
-        className="hidden sm:flex items-center gap-3 pointer-events-none absolute top-7 left-0 w-full opacity-35"
+        className="hidden sm:flex items-center gap-3 pointer-events-none absolute top-7 left-0 w-full opacity-45"
       >
         <FlappingBird className="w-8 h-auto" strokeColor="#FFE17B" flapDuration={0.9} />
         <FlappingBird className="w-6 h-auto -mt-3" strokeColor="#B8C5C0" flapDuration={1.05} delay={0.3} />
       </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        animate={prefersReducedMotion ? undefined : { x: [14, -14, 14], y: [0, -6, 0] }}
+        transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden lg:block pointer-events-none absolute bottom-8 left-8 opacity-20"
+      >
+        <NeoCloud className="w-32 h-auto" fill="#B8C5C0" shadowColor="#000000" />
+      </motion.div>
+
+      <FloatingSpark
+        className="hidden md:block pointer-events-none absolute bottom-12 right-12 w-7 h-7"
+        duration={4.2}
+      />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

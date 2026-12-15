@@ -1,6 +1,6 @@
-import dashboardScreen from '../assets/screens/dashboard.svg';
+import dashboardScreen from '../assets/screens/dashboard-real.jpeg';
 import kalenderScreen from '../assets/screens/kalender.svg';
-import kontenScreen from '../assets/screens/konten.svg';
+import kontenScreen from '../assets/screens/konten-real.jpeg';
 import monitorScreen from '../assets/screens/monitor.svg';
 import laporanScreen from '../assets/screens/laporan.svg';
 
@@ -146,10 +146,10 @@ export const APP_SCREENS: AppScreenItem[] = [
     label: 'Dashboard',
     title: 'Ringkasan harian langsung kebaca',
     description:
-      'Begitu buka aplikasi, kamu langsung melihat total konten aktif, status pengerjaan, dan jadwal tayang terdekat dalam satu layar.',
+      'Begitu buka aplikasi, kamu langsung melihat Total Konten, status Published, In Progress, To Do, serta Jadwal Terdekat dalam satu layar.',
     highlights: [
-      'Pantau jadwal terdekat tanpa buka banyak tab',
-      'Lihat ringkasan status konten dalam hitungan detik',
+      'Pantau Total Konten, Published, In Progress, dan To Do secara instan',
+      'Lihat daftar Jadwal Terdekat Instagram & TikTok tanpa buka banyak tab',
     ],
     image: dashboardScreen,
   },
@@ -170,10 +170,10 @@ export const APP_SCREENS: AppScreenItem[] = [
     label: 'Konten',
     title: 'Kelola ide dari draft sampai terbit',
     description:
-      'Saring daftar konten berdasarkan status To Do, In Progress, atau Published. Edit catatan naskah atau hapus ide lama dengan cepat.',
+      'Saring daftar konten berdasarkan Semua, To Do, In Progress, atau Published. Ubah status sekali klik, edit, hapus, atau tambah ide baru kapan saja.',
     highlights: [
-      'Status produksi transparan untuk seluruh tim maupun solo creator',
-      'Tombol tambah, edit, dan hapus yang praktis dipakai di HP',
+      'Ubah status To Do → In Progress → Published langsung dari kartu',
+      'Tombol + Tambah ide konten, Edit, dan Hapus yang praktis di HP',
     ],
     image: kontenScreen,
   },
@@ -211,8 +211,8 @@ export interface TeamMember {
 export const TEAM_INFO = {
   groupName: 'hihu',
   members: [
-    { name: 'Pricilla Andita Nesya', role: 'UI/UX Designer' },
     { name: 'Sahla Aulia', role: 'Project Manager' },
+    { name: 'Pricilla Andita Nesya', role: 'UI/UX Designer' },
     { name: 'Raisa Fahira', role: 'Front-end Developer' },
     { name: 'Gadis Dwin Islami', role: 'Front-end Developer' },
     { name: 'Aisya Aulia Hermawan', role: 'Content Writer' },
