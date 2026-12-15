@@ -1,13 +1,47 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CTA_URL } from '../data/kontenlyData';
+import { FlappingBird, NeoCloud } from './SkyDecorations';
 
 export function ClosingCtaSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+    <section className="relative overflow-hidden py-16 sm:py-24 bg-white">
+      {/* Ambient Drifting Clouds & Birds Framing the CTA */}
+      <motion.div
+        aria-hidden="true"
+        animate={prefersReducedMotion ? undefined : { x: [-12, 16, -12], y: [0, -6, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden sm:block pointer-events-none absolute top-6 left-4 lg:left-12 z-10"
+      >
+        <NeoCloud className="w-24 lg:w-28 h-auto" />
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        animate={prefersReducedMotion ? undefined : { x: [14, -14, 14], y: [0, 6, 0] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden sm:block pointer-events-none absolute bottom-6 right-4 lg:right-12 z-10"
+      >
+        <NeoCloud className="w-24 lg:w-28 h-auto" fill="#E8EFEC" />
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { x: ['0%', '18%', '0%'], y: [0, -8, 0] }
+        }
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden md:flex items-center gap-3 pointer-events-none absolute top-10 right-[12%] z-10"
+      >
+        <FlappingBird className="w-9 h-auto" flapDuration={0.8} />
+        <FlappingBird className="w-6 h-auto -mt-3" flapDuration={0.92} delay={0.3} />
+      </motion.div>
+
+      <div className="relative z-0 max-w-5xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

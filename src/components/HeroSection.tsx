@@ -9,6 +9,7 @@ import {
 import { ArrowUpRight, CalendarCheck2, Eye, Sparkles } from 'lucide-react';
 import heroPhoneImg from '../assets/kontenly-hero-phone.png';
 import { CTA_URL } from '../data/kontenlyData';
+import { HeroSkyBackdrop } from './SkyDecorations';
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -19,12 +20,15 @@ export function HeroSection() {
   const smoothX = useSpring(pointerX, { stiffness: 120, damping: 18 });
   const smoothY = useSpring(pointerY, { stiffness: 120, damping: 18 });
 
-  const phoneX = useTransform(smoothX, [-1, 1], [-12, 12]);
-  const phoneY = useTransform(smoothY, [-1, 1], [-10, 10]);
-  const stickerLeftX = useTransform(smoothX, [-1, 1], [14, -14]);
-  const stickerLeftY = useTransform(smoothY, [-1, 1], [12, -12]);
-  const stickerRightX = useTransform(smoothX, [-1, 1], [-16, 16]);
-  const stickerRightY = useTransform(smoothY, [-1, 1], [-14, 14]);
+  const phoneX = useTransform(smoothX, [-1, 1], [-14, 14]);
+  const phoneY = useTransform(smoothY, [-1, 1], [-12, 12]);
+  const phoneRotate = useTransform(smoothX, [-1, 1], [-2.5, 2.5]);
+  const stickerLeftX = useTransform(smoothX, [-1, 1], [16, -16]);
+  const stickerLeftY = useTransform(smoothY, [-1, 1], [14, -14]);
+  const stickerRightX = useTransform(smoothX, [-1, 1], [-18, 18]);
+  const stickerRightY = useTransform(smoothY, [-1, 1], [-16, 16]);
+  const cloudX = useTransform(smoothX, [-1, 1], [-10, 10]);
+  const cloudY = useTransform(smoothY, [-1, 1], [-8, 8]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -60,9 +64,12 @@ export function HeroSection() {
       id="top"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden nb-grid-bg border-b-[2.5px] border-[#111111]"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF2] via-white to-white nb-grid-bg border-b-[2.5px] border-[#111111]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+      {/* Animated Sky: Drifting Clouds, Gliding Birds, and Sunburst */}
+      <HeroSkyBackdrop parallaxX={cloudX} parallaxY={cloudY} />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Copy Column */}
           <motion.div
@@ -77,9 +84,14 @@ export function HeroSection() {
 
             <h1 className="text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#111111] text-balance max-w-2xl mx-auto lg:mx-0">
               Semua jadwal konten,{' '}
-              <span className="inline-block bg-[#FFE17B] px-2.5 py-0.5 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111] -rotate-1">
+              <motion.span
+                initial={prefersReducedMotion ? false : { rotate: -3, scale: 0.96 }}
+                animate={{ rotate: -1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-block bg-[#FFE17B] px-2.5 py-0.5 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111]"
+              >
                 rapi di satu tempat.
-              </span>
+              </motion.span>
             </h1>
 
             <p className="mt-5 text-base sm:text-lg lg:text-xl font-medium text-[#1A1F1C]/85 leading-relaxed max-w-xl mx-auto lg:mx-0">
@@ -99,7 +111,7 @@ export function HeroSection() {
 
               <a
                 href="#pratinjau"
-                className="inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-2xl font-bold text-sm sm:text-base text-[#111111] bg-[#B8C5C0]/60 hover:bg-[#B8C5C0] border-2 border-[#111111] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-2xl font-bold text-sm sm:text-base text-[#111111] bg-[#B8C5C0]/75 hover:bg-[#B8C5C0] border-2 border-[#111111] transition-colors whitespace-nowrap"
               >
                 Lihat Tampilan Aplikasi
               </a>
@@ -112,10 +124,12 @@ export function HeroSection() {
 
           {/* Right Floating Cutout Phone Column */}
           <div className="lg:col-span-5 relative flex items-center justify-center pt-4 pb-6 lg:py-0">
-            {/* Background Accent Shape */}
-            <div
+            {/* Animated Yellow Accent Backdrop */}
+            <motion.div
               aria-hidden="true"
-              className="absolute w-[270px] h-[310px] sm:w-[320px] sm:h-[360px] rounded-[40px] bg-[#FFE17B] border-[2.5px] border-[#111111] shadow-[6px_6px_0px_#111111] rotate-3"
+              animate={prefersReducedMotion ? undefined : { rotate: [3, 5, 3], scale: [1, 1.02, 1] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute w-[270px] h-[310px] sm:w-[320px] sm:h-[360px] rounded-[40px] bg-[#FFE17B] border-[2.5px] border-[#111111] shadow-[6px_6px_0px_#111111]"
             />
 
             {/* Floating Sticker Top-Left */}
@@ -159,9 +173,13 @@ export function HeroSection() {
 
             {/* Floating Transparent Cutout Phone */}
             <motion.div
-              style={prefersReducedMotion ? undefined : { x: phoneX, y: phoneY }}
-              animate={prefersReducedMotion ? undefined : { y: [-7, 7, -7] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { x: phoneX, y: phoneY, rotate: phoneRotate }
+              }
+              animate={prefersReducedMotion ? undefined : { y: [-8, 8, -8] }}
+              transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
               className="relative z-10 w-[260px] sm:w-[300px] lg:w-[325px] select-none"
             >
               <img

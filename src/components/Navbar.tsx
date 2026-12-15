@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { motion, useReducedMotion, useScroll } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CTA_URL } from '../data/kontenlyData';
 import { KontenlyLogoMark } from './KontenlyLogoMark';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const onScroll = () => {
@@ -44,6 +47,15 @@ export function Navbar() {
           <ArrowUpRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
         </a>
       </div>
+
+      {/* Scroll progress indicator */}
+      {!prefersReducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          className="h-[3px] bg-[#FFE17B] origin-left"
+          style={{ scaleX: scrollYProgress }}
+        />
+      )}
     </header>
   );
 }

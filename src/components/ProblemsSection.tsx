@@ -52,7 +52,12 @@ export function ProblemsSection() {
                 delay: prefersReducedMotion ? 0 : idx * 0.09,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="nb-card rounded-2xl bg-white p-6 flex flex-col justify-between"
+              whileHover={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: -4, transition: { duration: 0.16, ease: [0.16, 1, 0.3, 1] } }
+              }
+              className="nb-card rounded-2xl bg-white p-6 flex flex-col justify-between transition-shadow hover:shadow-[7px_7px_0px_#111111]"
             >
               <div>
                 <div
