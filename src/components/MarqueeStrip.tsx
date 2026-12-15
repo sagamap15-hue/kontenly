@@ -1,4 +1,5 @@
-import { useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Heart } from 'lucide-react';
 
 const MARQUEE_WORDS = ['Kalender', 'Konten', 'Monitor', 'Laporan'];
 
@@ -43,13 +44,41 @@ export function MarqueeStrip({ variant = 'dark' }: MarqueeStripProps) {
                   key={`${loopIndex}-${i}`}
                   className="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 font-extrabold text-base sm:text-xl tracking-tight whitespace-nowrap"
                 >
-                  <span>{word}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`inline-block w-2.5 h-2.5 rounded-sm rotate-45 ${
-                      isDark ? 'bg-[#FFE17B]' : 'bg-[#111111]'
-                    }`}
-                  />
+                  <motion.span
+                    animate={{ y: i % 2 === 0 ? [-2, 2, -2] : [2, -2, 2] }}
+                    transition={{
+                      duration: 2.2,
+                      delay: i * 0.15,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.span>
+                  {i % 2 === 0 ? (
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{ scale: [1, 1.25, 1], rotate: [-8, 8, -8] }}
+                      transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                      className="inline-flex"
+                    >
+                      <Heart
+                        className={`w-4 h-4 stroke-[2.4] ${
+                          isDark
+                            ? 'fill-[#FF8FAB] text-[#FFE17B]'
+                            : 'fill-[#FF8FAB] text-[#111111]'
+                        }`}
+                      />
+                    </motion.span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block w-2.5 h-2.5 rounded-sm rotate-45 ${
+                        isDark ? 'bg-[#FFE17B]' : 'bg-[#111111]'
+                      }`}
+                    />
+                  )}
                 </div>
               ))}
             </div>

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { STEPS } from '../data/kontenlyData';
-import { FlappingBird, FloatingSpark, NeoCloud } from './SkyDecorations';
+import { FlappingBird, FloatingHeart, FloatingSpark, NeoCloud } from './SkyDecorations';
 
 export function HowItWorksSection() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -43,6 +43,12 @@ export function HowItWorksSection() {
         className="hidden lg:block pointer-events-none absolute top-14 right-12 w-6 h-6"
         duration={4.2}
       />
+      <FloatingHeart
+        className="hidden md:block pointer-events-none absolute top-24 right-24 w-7 h-7"
+        fill="#FFB3C6"
+        duration={3}
+        delay={0.5}
+      />
 
       <div ref={containerRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
@@ -56,7 +62,15 @@ export function HowItWorksSection() {
             Alur Kerja Praktis
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#111111] text-balance">
-            Cukup 3 langkah biar konten jalan terus.
+            Cukup{' '}
+            <motion.span
+              animate={prefersReducedMotion ? undefined : { scale: [1, 1.05, 1], rotate: [-1.5, 1.5, -1.5] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-block bg-[#FFE17B] px-2.5 py-0.5 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111]"
+            >
+              3 langkah
+            </motion.span>{' '}
+            biar konten jalan terus.
           </h2>
         </motion.div>
 

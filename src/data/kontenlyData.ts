@@ -68,7 +68,7 @@ export const FEATURES: FeatureItem[] = [
       'Lihat dan atur jadwal posting mingguan dalam satu tampilan. Kamu dan tim langsung tahu konten apa yang tayang hari ini sampai akhir pekan.',
     points: [
       'Tampilan jadwal mingguan yang jelas per tanggal',
-      'Penanda tanggal aktif & agenda harian tiap platform',
+      'Penanda tanggal aktif & agenda IG, TikTok & Facebook',
       'Cegah jadwal bentrok atau hari kosong tanpa postingan',
     ],
     iconName: 'calendar',
@@ -95,7 +95,7 @@ export const FEATURES: FeatureItem[] = [
     summary:
       'Catat views, likes, komentar, dan share per platform, lalu lihat grafik performa mingguan yang siap dipakai untuk evaluasi.',
     points: [
-      'Rekap views, likes, komentar, dan share IG & TikTok',
+      'Rekap views, likes, komentar, dan share IG, TikTok & Facebook',
       'Grafik batang perbandingan views per minggu otomatis',
       'Sorotan konten paling banyak dilihat siap untuk evaluasi',
     ],
@@ -149,7 +149,7 @@ export const APP_SCREENS: AppScreenItem[] = [
       'Begitu buka aplikasi, kamu langsung melihat Total Konten, status Published, In Progress, To Do, serta Jadwal Terdekat dalam satu layar.',
     highlights: [
       'Pantau Total Konten, Published, In Progress, dan To Do secara instan',
-      'Lihat daftar Jadwal Terdekat Instagram & TikTok tanpa buka banyak tab',
+      'Lihat daftar Jadwal Terdekat Instagram, TikTok & Facebook tanpa buka banyak tab',
     ],
     image: dashboardScreen,
   },
@@ -182,9 +182,9 @@ export const APP_SCREENS: AppScreenItem[] = [
     label: 'Monitor',
     title: 'Catat angka performa per platform',
     description:
-      'Pantau total views, likes, komentar, dan share untuk Instagram maupun TikTok secara terpisah, lengkap dengan sorotan konten paling banyak dilihat.',
+      'Pantau total views, likes, komentar, dan share untuk Instagram, TikTok, dan Facebook secara terpisah, lengkap dengan sorotan konten paling banyak dilihat.',
     highlights: [
-      'Rekap views, likes, komentar, dan share terpisah untuk Instagram & TikTok',
+      'Rekap views, likes, komentar, dan share terpisah untuk IG, TikTok & Facebook',
       'Sorotan konten paling banyak dilihat & tombol + Input data performa',
     ],
     image: monitorScreen,

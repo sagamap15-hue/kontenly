@@ -1,14 +1,20 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CTA_URL } from '../data/kontenlyData';
-import { FlappingBird, FloatingSpark, NeoCloud } from './SkyDecorations';
+import {
+  FlappingBird,
+  FloatingHeart,
+  FloatingHeartCluster,
+  FloatingSpark,
+  NeoCloud,
+} from './SkyDecorations';
 
 export function ClosingCtaSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden py-16 sm:py-24 bg-white">
-      {/* Ambient Drifting Clouds, Birds & Sparks Framing the CTA */}
+      {/* Ambient Drifting Clouds, Birds, Hearts & Sparks Framing the CTA */}
       <motion.div
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { x: [-12, 16, -12], y: [0, -6, 0] }}
@@ -52,6 +58,14 @@ export function ClosingCtaSection() {
         delay={0.7}
       />
 
+      {/* Cute Floating Hearts framing the CTA */}
+      <FloatingHeart
+        className="pointer-events-none absolute top-10 right-6 sm:right-24 z-10 w-7 h-7 sm:w-8 sm:h-8"
+        fill="#FF8FAB"
+        duration={2.9}
+      />
+      <FloatingHeartCluster className="hidden sm:block pointer-events-none absolute bottom-10 left-8 lg:left-24 z-10" />
+
       <div className="relative z-0 max-w-5xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
@@ -61,11 +75,22 @@ export function ClosingCtaSection() {
           className="rounded-3xl bg-[#FFE17B] border-[3px] border-[#111111] shadow-[8px_8px_0px_#111111] px-6 py-12 sm:px-12 sm:py-16 text-center"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111111] text-balance max-w-2xl mx-auto">
-            Siap bikin konten lebih teratur?
+            Siap bikin konten{' '}
+            <motion.span
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { rotate: [-1.5, 1.5, -1.5], y: [0, -3, 0] }
+              }
+              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-block bg-white px-3 py-0.5 rounded-2xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111]"
+            >
+              lebih teratur?
+            </motion.span>
           </h2>
 
-          <p className="mt-4 text-base sm:text-lg font-semibold text-[#111111]/85 max-w-xl mx-auto leading-relaxed">
-            Rapikan jadwal posting Instagram &amp; TikTok tim kamu sekarang. Langsung buka dan pakai tanpa instalasi.
+          <p className="mt-5 text-base sm:text-lg font-semibold text-[#111111]/85 max-w-xl mx-auto leading-relaxed">
+            Rapikan jadwal posting Instagram, TikTok, dan Facebook tim kamu sekarang. Langsung buka dan pakai tanpa instalasi.
           </p>
 
           <div className="mt-8 flex justify-center">

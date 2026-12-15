@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { BarChart3, CalendarDays, Check, Kanban } from 'lucide-react';
 import { FEATURES, type FeatureItem } from '../data/kontenlyData';
-import { FlappingBird, FloatingSpark, NeoCloud } from './SkyDecorations';
+import { FlappingBird, FloatingHeart, FloatingSpark, NeoCloud } from './SkyDecorations';
 
 function FeatureIcon({ name }: { name: FeatureItem['iconName'] }) {
   const iconProps = { className: 'w-7 h-7 text-[#111111] stroke-[2.2]', 'aria-hidden': true as const };
@@ -47,6 +47,12 @@ export function FeaturesSection() {
         className="hidden md:block pointer-events-none absolute bottom-10 left-8 w-6 h-6"
         duration={4.8}
       />
+      <FloatingHeart
+        className="hidden md:block pointer-events-none absolute bottom-12 right-12 w-8 h-8"
+        fill="#FF8FAB"
+        duration={3.1}
+        delay={0.4}
+      />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
@@ -60,7 +66,14 @@ export function FeaturesSection() {
             Tiga Fitur Utama
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#111111] text-balance">
-            Semua yang dibutuhin tim media, tanpa fitur ribet.
+            Semua yang dibutuhin tim media,{' '}
+            <motion.span
+              animate={prefersReducedMotion ? undefined : { y: [0, -2.5, 0], rotate: [0.8, -0.8, 0.8] }}
+              transition={{ duration: 3.3, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-block bg-[#FFE17B] px-2.5 py-0.5 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111]"
+            >
+              tanpa fitur ribet.
+            </motion.span>
           </h2>
         </motion.div>
 

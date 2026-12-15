@@ -1,18 +1,26 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
   useTransform,
 } from 'motion/react';
-import { ArrowUpRight, CalendarCheck2, Eye, Sparkles } from 'lucide-react';
+import { ArrowUpRight, CalendarCheck2, Eye, Heart, Sparkles } from 'lucide-react';
 import heroPhoneImg from '../assets/kontenly-hero-phone.png';
 import { CTA_URL } from '../data/kontenlyData';
-import { HeroSkyBackdrop } from './SkyDecorations';
+import { FloatingHeart, FloatingHeartCluster, HeroSkyBackdrop } from './SkyDecorations';
+
+const KINETIC_ACTIONS = [
+  'Rencanakan Konten',
+  'Atur Jadwal Rapi',
+  'Pantau IG, TikTok & FB',
+];
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [actionIndex, setActionIndex] = useState(0);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -29,6 +37,14 @@ export function HeroSection() {
   const stickerRightY = useTransform(smoothY, [-1, 1], [-16, 16]);
   const cloudX = useTransform(smoothX, [-1, 1], [-10, 10]);
   const cloudY = useTransform(smoothY, [-1, 1], [-8, 8]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActionIndex((prev) => (prev + 1) % KINETIC_ACTIONS.length);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -66,7 +82,7 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF2] via-white to-white nb-grid-bg border-b-[2.5px] border-[#111111]"
     >
-      {/* Animated Sky: Drifting Clouds, Gliding Birds, and Sunburst */}
+      {/* Animated Sky: Drifting Clouds, Gliding Birds, Hearts, and Sunburst */}
       <HeroSkyBackdrop parallaxX={cloudX} parallaxY={cloudY} />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
@@ -78,24 +94,83 @@ export function HeroSection() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 text-center lg:text-left"
           >
-            <p className="text-sm sm:text-base font-extrabold tracking-tight text-[#1A1F1C] mb-3">
-              Kontenly · Perencana &amp; Pemantau Konten Media Sosial
-            </p>
+            {/* Kinetic Cycling Eyebrow */}
+            <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-sm sm:text-base font-extrabold tracking-tight text-[#1A1F1C] mb-3 flex-wrap">
+              <span>Kontenly ·</span>
+              <span className="relative inline-flex items-center h-7 overflow-hidden rounded-lg bg-[#FFE17B]/65 border border-[#111111] px-2.5">
+                {prefersReducedMotion ? (
+                  <span>{KINETIC_ACTIONS[0]}</span>
+                ) : (
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={KINETIC_ACTIONS[actionIndex]}
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -14, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="inline-block whitespace-nowrap text-[#111111]"
+                    >
+                      {KINETIC_ACTIONS[actionIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                )}
+              </span>
+            </div>
 
-            <h1 className="text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#111111] text-balance max-w-2xl mx-auto lg:mx-0">
-              Semua jadwal konten,{' '}
+            <h1 className="text-[2.25rem] leading-[1.12] sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#111111] text-balance max-w-2xl mx-auto lg:mx-0">
+              {['Semua', 'jadwal', 'konten,'].map((word, idx) => (
+                <motion.span
+                  key={word}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.38,
+                    delay: prefersReducedMotion ? 0 : idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="inline-block mr-2.5"
+                >
+                  {word}
+                </motion.span>
+              ))}{' '}
               <motion.span
-                initial={prefersReducedMotion ? false : { rotate: -3, scale: 0.96 }}
-                animate={{ rotate: -1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-block bg-[#FFE17B] px-2.5 py-0.5 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111]"
+                initial={prefersReducedMotion ? false : { rotate: -3, scale: 0.94, opacity: 0 }}
+                animate={
+                  prefersReducedMotion
+                    ? { rotate: -1, scale: 1, opacity: 1 }
+                    : {
+                        rotate: [-1.4, 0.8, -1.4],
+                        y: [0, -3, 0],
+                        scale: 1,
+                        opacity: 1,
+                      }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0.3 }
+                    : {
+                        opacity: { duration: 0.35, delay: 0.22 },
+                        scale: { duration: 0.35, delay: 0.22 },
+                        rotate: { duration: 3.8, repeat: Infinity, ease: 'easeInOut' },
+                        y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
+                      }
+                }
+                className="inline-block bg-[#FFE17B] px-3 py-0.5 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111]"
               >
                 rapi di satu tempat.
               </motion.span>
             </h1>
 
             <p className="mt-5 text-base sm:text-lg lg:text-xl font-medium text-[#1A1F1C]/85 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Rencanakan, jadwalkan, dan pantau performa konten Instagram &amp; TikTok tanpa ribet.
+              Rencanakan, jadwalkan, dan pantau performa konten{' '}
+              <motion.span
+                animate={prefersReducedMotion ? undefined : { y: [0, -2, 0] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-block font-extrabold text-[#111111] underline decoration-[#FFE17B] decoration-[3px] underline-offset-4"
+              >
+                Instagram, TikTok, dan Facebook
+              </motion.span>{' '}
+              tanpa ribet.
             </p>
 
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
@@ -142,9 +217,41 @@ export function HeroSection() {
             >
               <CalendarCheck2 className="w-4 h-4 text-[#111111] stroke-[2.5]" />
               <span className="text-xs font-extrabold text-[#111111] whitespace-nowrap">
-                IG &amp; TikTok Terjadwal
+                IG, TikTok &amp; FB Terjadwal
               </span>
             </motion.div>
+
+            {/* Cute Floating Love Sticker Top-Right */}
+            <motion.div
+              aria-hidden="true"
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: [-4, 4, -4], rotate: [4, -3, 4], scale: [1, 1.06, 1] }
+              }
+              transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut' }}
+              className="flex items-center gap-1.5 absolute top-6 right-0 sm:right-2 xl:-right-4 z-20 bg-[#FFB3C6] text-[#111111] px-3 py-2 rounded-2xl border-2 border-[#111111] shadow-[4px_4px_0px_#111111]"
+            >
+              <motion.span
+                animate={prefersReducedMotion ? undefined : { scale: [1, 1.25, 1] }}
+                transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-flex"
+              >
+                <Heart className="w-4 h-4 fill-[#FF4D6D] text-[#111111] stroke-[2.2]" />
+              </motion.span>
+              <span className="text-xs font-extrabold whitespace-nowrap tabular-nums">
+                1.532 likes
+              </span>
+            </motion.div>
+
+            {/* Cute Floating Hearts near Phone */}
+            <FloatingHeart
+              className="w-8 h-8 absolute bottom-16 -left-1 sm:left-3 z-20"
+              fill="#FF8FAB"
+              duration={2.7}
+              rotateRange={[-12, 10]}
+            />
+            <FloatingHeartCluster className="hidden sm:block absolute -bottom-3 left-6 z-20" />
 
             {/* Floating Sticker Bottom-Right */}
             <motion.div

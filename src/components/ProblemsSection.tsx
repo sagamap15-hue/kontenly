@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { BarChart2, CalendarX2, HelpCircle, MessageSquareOff } from 'lucide-react';
 import { PROBLEMS, type ProblemItem } from '../data/kontenlyData';
+import { FloatingHeart } from './SkyDecorations';
 
 function ProblemIcon({ name }: { name: ProblemItem['iconName'] }) {
   const iconProps = { className: 'w-6 h-6 text-[#111111] stroke-[2.2]', 'aria-hidden': true as const };
@@ -20,8 +21,14 @@ export function ProblemsSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="masalah" className="py-16 sm:py-24 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="masalah" className="relative overflow-hidden py-16 sm:py-24 bg-white">
+      <FloatingHeart
+        className="hidden md:block pointer-events-none absolute top-12 right-10 w-7 h-7"
+        fill="#FFB3C6"
+        duration={3.1}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -33,7 +40,18 @@ export function ProblemsSection() {
             Masalah yang Sering Dialami Pengelola Konten
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#111111] text-balance">
-            Masih ngatur konten lewat grup chat?
+            Masih ngatur konten lewat{' '}
+            <motion.span
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { rotate: [-1, 1.2, -1], y: [0, -2.5, 0] }
+              }
+              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-block bg-[#FFE17B] px-2.5 py-0.5 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111]"
+            >
+              grup chat?
+            </motion.span>
           </h2>
           <p className="mt-4 text-base sm:text-lg font-medium text-[#1A1F1C]/80 leading-relaxed">
             Mulai dari kreator, pengelola brand, panitia event, sampai tim humas sering mencatat ide di chat dan spreadsheet yang terpisah. Akibatnya jadwal posting terlewat, status konten tidak jelas, dan performa konten baru dicek kalau sempat.

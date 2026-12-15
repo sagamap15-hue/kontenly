@@ -142,6 +142,124 @@ export function FloatingSpark({
   );
 }
 
+interface FloatingHeartProps {
+  className?: string;
+  fill?: string;
+  duration?: number;
+  delay?: number;
+  rotateRange?: [number, number];
+}
+
+export function FloatingHeart({
+  className = 'w-8 h-8',
+  fill = '#FF8FAB',
+  duration = 3.2,
+  delay = 0,
+  rotateRange = [-10, 10],
+}: FloatingHeartProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <motion.svg
+      viewBox="0 0 40 38"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+      animate={
+        prefersReducedMotion
+          ? undefined
+          : {
+              y: [0, -9, 2, -6, 0],
+              scale: [1, 1.16, 0.96, 1.12, 1],
+              rotate: [rotateRange[0], rotateRange[1], rotateRange[0]],
+            }
+      }
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: 'easeInOut',
+      }}
+    >
+      {/* Offset neo-brutalist shadow */}
+      <path
+        d="M20 33.5C20 33.5 5 24.3 5 13.5C5 8.8 8.7 5 13.3 5C16.1 5 18.6 6.4 20 8.6C21.4 6.4 23.9 5 26.7 5C31.3 5 35 8.8 35 13.5C35 24.3 20 33.5 20 33.5Z"
+        fill="#111111"
+        transform="translate(2.5 2.5)"
+      />
+      {/* Cute plump heart body */}
+      <path
+        d="M20 33.5C20 33.5 5 24.3 5 13.5C5 8.8 8.7 5 13.3 5C16.1 5 18.6 6.4 20 8.6C21.4 6.4 23.9 5 26.7 5C31.3 5 35 8.8 35 13.5C35 24.3 20 33.5 20 33.5Z"
+        fill={fill}
+        stroke="#111111"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {/* Cute glossy highlight */}
+      <path
+        d="M11 11.2C11.7 9.9 13 9.2 14.5 9.2"
+        stroke="#FFFFFF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </motion.svg>
+  );
+}
+
+interface FloatingHeartClusterProps {
+  className?: string;
+}
+
+export function FloatingHeartCluster({ className = '' }: FloatingHeartClusterProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <div aria-hidden="true" className={`relative w-16 h-16 pointer-events-none ${className}`}>
+      <FloatingHeart
+        className="w-8 h-8 absolute bottom-0 left-0"
+        fill="#FF8FAB"
+        duration={2.8}
+        rotateRange={[-12, 8]}
+      />
+      <motion.div
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { y: [-2, -16, -2], x: [0, 5, 0], opacity: [0.85, 1, 0.85] }
+        }
+        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+        className="absolute top-1 right-1"
+      >
+        <FloatingHeart
+          className="w-6 h-6"
+          fill="#FFE17B"
+          duration={2.4}
+          delay={0.3}
+          rotateRange={[6, -12]}
+        />
+      </motion.div>
+      <motion.div
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { y: [0, -12, 0], scale: [0.9, 1.18, 0.9] }
+        }
+        transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+        className="absolute bottom-2 right-0"
+      >
+        <FloatingHeart
+          className="w-5 h-5"
+          fill="#FFB3C6"
+          duration={2.2}
+          delay={0.6}
+          rotateRange={[-8, 14]}
+        />
+      </motion.div>
+    </div>
+  );
+}
+
 interface HeroSkyBackdropProps {
   parallaxX?: MotionValue<number>;
   parallaxY?: MotionValue<number>;
@@ -205,6 +323,22 @@ export function HeroSkyBackdrop({ parallaxX, parallaxY }: HeroSkyBackdropProps) 
         duration={3.9}
         delay={1.2}
       />
+
+      {/* Cute Floating Hearts */}
+      <FloatingHeart
+        className="hidden sm:block absolute top-20 left-[26%] w-7 h-7"
+        fill="#FF8FAB"
+        duration={3.4}
+        delay={0.2}
+      />
+      <FloatingHeart
+        className="hidden md:block absolute bottom-16 left-[34%] w-6 h-6"
+        fill="#FFB3C6"
+        duration={2.9}
+        delay={0.9}
+        rotateRange={[8, -10]}
+      />
+      <FloatingHeartCluster className="hidden lg:block absolute top-[32%] right-[3%]" />
 
       {/* Cloud 1: Top-Left Drifting */}
       <motion.div

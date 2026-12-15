@@ -4,7 +4,7 @@ import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { APP_SCREENS } from '../data/kontenlyData';
 import { CountUpNumber } from './CountUpNumber';
 import { PhoneMockup } from './PhoneMockup';
-import { FlappingBird, FloatingSpark, NeoCloud } from './SkyDecorations';
+import { FlappingBird, FloatingHeart, FloatingSpark, NeoCloud } from './SkyDecorations';
 
 export function InteractiveShowcaseSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -65,6 +65,17 @@ export function InteractiveShowcaseSection() {
         className="hidden md:block pointer-events-none absolute bottom-12 right-12 w-7 h-7"
         duration={4.2}
       />
+      <FloatingHeart
+        className="hidden md:block pointer-events-none absolute top-12 right-10 w-8 h-8"
+        fill="#FF8FAB"
+        duration={3.1}
+      />
+      <FloatingHeart
+        className="hidden lg:block pointer-events-none absolute bottom-14 left-12 w-6 h-6"
+        fill="#FFB3C6"
+        duration={2.7}
+        delay={0.6}
+      />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -73,7 +84,18 @@ export function InteractiveShowcaseSection() {
               Intip Isi Aplikasinya
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white text-balance">
-              Lima layar utama, gampang dipakai di HP.
+              Lima layar utama,{' '}
+              <motion.span
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { y: [0, -2.5, 0], rotate: [-0.8, 0.8, -0.8] }
+                }
+                transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-block text-[#FFE17B] underline decoration-[#FF8FAB] decoration-[3px] underline-offset-4"
+              >
+                gampang dipakai di HP.
+              </motion.span>
             </h2>
           </div>
 
