@@ -8,7 +8,9 @@ const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
 
+export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
 export const ADMIN_EMAILS = ['sagamap.15@gmail.com', 'kontenly.team@gmail.com'];
 
 export enum OperationType {

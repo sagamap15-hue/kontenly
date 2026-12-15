@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  getRedirectResult,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -23,6 +25,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import {
   BarChart2,
   Calendar,
+  ExternalLink,
   LogIn,
   LogOut,
   Plus,
@@ -33,6 +36,7 @@ import {
   ADMIN_EMAILS,
   auth,
   db,
+  FIREBASE_PROJECT_ID,
   googleProvider,
   handleFirestoreError,
   OperationType,
@@ -92,6 +96,7 @@ export function LiveWorkspaceSection() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authErrorCode, setAuthErrorCode] = useState<string | null>(null);
 
   const [items, setItems] = useState<ContentItemRecord[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
@@ -120,12 +125,29 @@ export function LiveWorkspaceSection() {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setAuthReady(true);
-      setAuthError(null);
-      if (!currentUser) {
+      if (currentUser) {
+        setAuthError(null);
+        setAuthErrorCode(null);
+      } else {
         setIsAdmin(false);
         setItems([]);
       }
     });
+
+    getRedirectResult(auth).catch((err: unknown) => {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code: unknown }).code)
+          : '';
+      if (code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'domain ini';
+        setAuthErrorCode(code);
+        setAuthError(
+          `Domain "${host}" belum didaftarkan di Authorized domains Firebase Authentication.`,
+        );
+      }
+    });
+
     return unsubscribe;
   }, []);
 
@@ -214,17 +236,74 @@ export function LiveWorkspaceSection() {
     return unsubscribe;
   }, [authReady, user, isAdmin]);
 
+  const applyAuthError = (err: unknown) => {
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code: unknown }).code)
+        : '';
+    const host = typeof window !== 'undefined' ? window.location.hostname : 'domain ini';
+
+    if (code === 'auth/popup-closed-by-user') {
+      return;
+    }
+
+    setAuthErrorCode(code || null);
+
+    if (code === 'auth/unauthorized-domain') {
+      setAuthError(
+        `Domain "${host}" belum diizinkan oleh Firebase Auth. Tambahkan "${host}" ke Authorized domains di Firebase Console terlebih dahulu.`,
+      );
+      return;
+    }
+
+    if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request') {
+      setAuthError(
+        'Popup login diblokir oleh browser (sering terjadi di Safari iPhone). Izinkan popup atau pakai tombol Login Mode Redirect di bawah.',
+      );
+      return;
+    }
+
+    if (code === 'auth/operation-not-supported-in-this-environment') {
+      setAuthError(
+        'Browser ini tidak mendukung popup login. Silakan buka link di Safari atau Chrome secara langsung (bukan browser dalam aplikasi).',
+      );
+      return;
+    }
+
+    if (code === 'auth/network-request-failed') {
+      setAuthError('Koneksi internet bermasalah saat menghubungi Firebase. Coba lagi sebentar.');
+      return;
+    }
+
+    const msg = err instanceof Error ? err.message : '';
+    setAuthError(
+      msg
+        ? `Login gagal (${code || 'unknown'}): pastikan domain sudah diizinkan dan popup tidak diblokir.`
+        : 'Login gagal dibuka. Pastikan popup browser tidak diblokir.',
+    );
+  };
+
   const handleGoogleSignIn = async () => {
     setAuthLoading(true);
     setAuthError(null);
+    setAuthErrorCode(null);
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Gagal masuk dengan Google.';
-      if (!msg.includes('popup-closed-by-user')) {
-        setAuthError('Login gagal dibuka atau dibatalkan. Pastikan popup browser tidak diblokir.');
-      }
+      applyAuthError(err);
     } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleRedirectSignIn = async () => {
+    setAuthLoading(true);
+    setAuthError(null);
+    setAuthErrorCode(null);
+    try {
+      await signInWithRedirect(auth, googleProvider);
+    } catch (err) {
+      applyAuthError(err);
       setAuthLoading(false);
     }
   };
@@ -414,19 +493,54 @@ export function LiveWorkspaceSection() {
                 Pengguna biasa bisa mencatat dan mengelola jadwal kontennya sendiri tanpa hilang, sementara akun tim Kontenly dapat memantau semua data masuk secara real-time.
               </p>
               {authError && (
-                <p className="mt-3 text-sm font-bold text-red-700">{authError}</p>
+                <div className="mt-4 rounded-2xl bg-[#FFE17B]/45 border-2 border-[#111111] p-4 text-left space-y-2.5">
+                  <p className="text-sm font-bold text-[#111111] leading-relaxed">{authError}</p>
+                  {authErrorCode === 'auth/unauthorized-domain' && (
+                    <a
+                      href={`https://console.firebase.google.com/project/${FIREBASE_PROJECT_ID}/authentication/settings`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold underline text-[#111111]"
+                    >
+                      <span>Buka Firebase Auth Settings (Authorized domains)</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                  {(authErrorCode === 'auth/popup-blocked' ||
+                    authErrorCode === 'auth/cancelled-popup-request' ||
+                    authErrorCode === 'auth/operation-not-supported-in-this-environment') && (
+                    <button
+                      type="button"
+                      onClick={handleRedirectSignIn}
+                      disabled={authLoading}
+                      className="inline-flex items-center gap-2 rounded-xl bg-white border-2 border-[#111111] px-4 py-2 text-xs font-extrabold text-[#111111] hover:bg-gray-50 cursor-pointer"
+                    >
+                      <span>Coba Login Mode Redirect (Tanpa Popup)</span>
+                    </button>
+                  )}
+                </div>
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleGoogleSignIn}
-              disabled={authLoading}
-              className="nb-btn inline-flex items-center justify-center gap-2.5 bg-[#FFE17B] hover:bg-[#ffd64f] text-[#111111] font-extrabold text-base px-7 py-4 min-h-[52px] rounded-2xl cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
-            >
-              <LogIn className="w-5 h-5 stroke-[2.4]" aria-hidden="true" />
-              <span>{authLoading ? 'Menghubungkan...' : 'Masuk dengan Google'}</span>
-            </button>
+            <div className="flex flex-col items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                disabled={authLoading}
+                className="nb-btn inline-flex items-center justify-center gap-2.5 bg-[#FFE17B] hover:bg-[#ffd64f] text-[#111111] font-extrabold text-base px-7 py-4 min-h-[52px] rounded-2xl cursor-pointer whitespace-nowrap disabled:opacity-60"
+              >
+                <LogIn className="w-5 h-5 stroke-[2.4]" aria-hidden="true" />
+                <span>{authLoading ? 'Menghubungkan...' : 'Masuk dengan Google'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleRedirectSignIn}
+                disabled={authLoading}
+                className="text-xs font-bold text-[#1A1F1C]/75 hover:text-[#111111] underline cursor-pointer disabled:opacity-60"
+              >
+                Susah buka popup di HP? Coba mode redirect
+              </button>
+            </div>
           </div>
         ) : (
           <div className="mt-10 space-y-8">
