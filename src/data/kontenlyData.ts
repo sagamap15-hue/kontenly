@@ -211,8 +211,8 @@ export interface TeamMember {
 export const TEAM_INFO = {
   groupName: '[NAMA KELOMPOK]',
   members: [
-    { name: 'Pricilla Andita Nesya', role: 'Project Manager' },
-    { name: 'Sahla Aulia', role: 'UI/UX Designer' },
+    { name: 'Pricilla Andita Nesya', role: 'UI/UX Designer' },
+    { name: 'Sahla Aulia', role: 'Project Manager' },
     { name: 'Raisa Fahira', role: 'Front-end Developer' },
     { name: 'Gadis Dwin Islami', role: 'Front-end Developer' },
     { name: 'Aisya Aulia Hermawan', role: 'Content Writer' },

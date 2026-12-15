@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CTA_URL } from '../data/kontenlyData';
+import { KontenlyLogoMark } from './KontenlyLogoMark';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,9 +28,7 @@ export function Navbar() {
           href="#top"
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] rounded-lg"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#FFE17B] border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex items-center justify-center font-extrabold text-base text-[#111111]">
-            K
-          </span>
+          <KontenlyLogoMark />
           <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111111]">
             Kontenly
           </span>

@@ -1,5 +1,6 @@
 import { Mail, Users } from 'lucide-react';
 import { TEAM_INFO } from '../data/kontenlyData';
+import { KontenlyLogoMark } from './KontenlyLogoMark';
 
 export function TeamFooterSection() {
   return (
@@ -9,9 +10,7 @@ export function TeamFooterSection() {
           {/* Group & Contact Column */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-8 h-8 rounded-lg bg-[#FFE17B] border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex items-center justify-center font-extrabold text-base text-[#111111]">
-                K
-              </span>
+              <KontenlyLogoMark />
               <span className="text-xl font-extrabold tracking-tight text-[#111111]">
                 Kontenly
               </span>
