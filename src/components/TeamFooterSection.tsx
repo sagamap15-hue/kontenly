@@ -55,14 +55,6 @@ export function TeamFooterSection() {
                   Tampilan aplikasi
                 </a>
               </li>
-              <li>
-                <a
-                  href="#workspace"
-                  className="hover:text-[#FFE17B] transition-colors inline-block py-0.5"
-                >
-                  Workspace Cloud
-                </a>
-              </li>
             </ul>
           </div>
 
